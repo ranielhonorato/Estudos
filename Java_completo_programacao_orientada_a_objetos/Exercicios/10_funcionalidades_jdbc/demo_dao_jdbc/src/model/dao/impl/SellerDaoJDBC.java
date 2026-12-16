@@ -111,8 +111,38 @@ public class SellerDaoJDBC implements SellerDao {
 
     @Override
     public List<Seller> findAll() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'findAll'");
+        PreparedStatement stm = null;
+        ResultSet rs = null;
+        List<Seller> list = new ArrayList<>();
+
+        try {
+            stm = conn.prepareStatement(
+                    "SELECT seller.*,department.Name as DepName "
+                            + "FROM seller INNER JOIN department "
+                            + "ON seller.departmentid = department.id "
+                            + "ORDER BY name");
+
+            rs = stm.executeQuery();
+
+            Map<Integer, Department> map = new HashMap<>();
+
+            while (rs.next()) {
+
+                Department dp = map.get(rs.getInt("departmentid"));
+
+                if (dp == null) {
+                    dp = instantiateDepartment(rs);
+                    map.put(rs.getInt("departmentid"), dp);
+                }
+
+                Seller obj = instantiateSeller(rs, dp);
+                list.add(obj);
+            }
+        } catch (SQLException e) {
+            throw new DbException(e.getMessage());
+        }
+
+        return list;
     }
 
     private Department instantiateDepartment(ResultSet rs) throws SQLException {
