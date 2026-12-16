@@ -26,8 +26,39 @@ public class SellerDaoJDBC implements SellerDao {
 
     @Override
     public void insert(Seller obj) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'insert'");
+        PreparedStatement stm = null;
+
+        try {
+            stm = conn.prepareStatement(
+                    "INSERT INTO seller "
+                            + "(name, email, birthdate, basesalary, departmentid) "
+                            + "VALUES (?, ?, ?, ?, ?)",
+                    stm.RETURN_GENERATED_KEYS);
+
+            stm.setString(1, obj.getName());
+            stm.setString(2, obj.getEmail());
+            stm.setDate(3, new java.sql.Date(obj.getBirthDate().getTime()));
+            stm.setDouble(4, obj.getBaseSalary());
+            stm.setInt(5, obj.getDepartment().getId());
+
+            int linhasAfetadas = stm.executeUpdate();
+
+            if (linhasAfetadas > 0) {
+                ResultSet rs = stm.getGeneratedKeys();
+                if (rs.next()) {
+                    int id = rs.getInt(1);
+                    obj.setId(id);
+                    DB.closeResultSet(rs);
+                }
+            } else {
+                throw new DbException("Erro inesperado! Nenhuma linha foi alterada");
+            }
+
+        } catch (SQLException e) {
+            throw new DbException(e.getMessage());
+        } finally {
+            DB.closeStatment(stm);
+        }
     }
 
     @Override
