@@ -54,20 +54,9 @@ public class SellerDaoJDBC implements SellerDao {
             rs = stm.executeQuery();
 
             if (rs.next()) {
-                Department dp = new Department();
-                dp.setId(rs.getInt("departmentid"));
-                dp.setName(rs.getString("DepName"));
-
-                Seller obj = new Seller();
-                obj.setId(rs.getInt("id"));
-                obj.setName(rs.getString("name"));
-                obj.setEmail(rs.getString("email"));
-                obj.setBaseSalary(rs.getDouble("basesalary"));
-                obj.setBirthDate(rs.getDate("birthdate"));
-                obj.setDepartment(dp);
-
+                Department dp = instantiateDepartment(rs);
+                Seller obj = instantiateSeller(rs, dp);
                 return obj;
-
             }
             return null;
         } catch (SQLException e) {
@@ -77,6 +66,25 @@ public class SellerDaoJDBC implements SellerDao {
             DB.closeResultSet(rs);
         }
 
+    }
+
+    private Department instantiateDepartment(ResultSet rs) throws SQLException {
+        Department dp = new Department();
+        dp.setId(rs.getInt("departmentid"));
+        dp.setName(rs.getString("DepName"));
+
+        return dp;
+    }
+
+    private Seller instantiateSeller(ResultSet rs, Department dp) throws SQLException {
+        Seller obj = new Seller();
+        obj.setId(rs.getInt("id"));
+        obj.setName(rs.getString("name"));
+        obj.setEmail(rs.getString("email"));
+        obj.setBaseSalary(rs.getDouble("basesalary"));
+        obj.setBirthDate(rs.getDate("birthdate"));
+        obj.setDepartment(dp);
+        return obj;
     }
 
     @Override
