@@ -11,7 +11,6 @@ import java.util.Map;
 
 import db.DB;
 import db.DbException;
-import model.dao.DaoFacotory;
 import model.dao.SellerDao;
 import model.entities.Department;
 import model.entities.Seller;
@@ -63,8 +62,28 @@ public class SellerDaoJDBC implements SellerDao {
 
     @Override
     public void update(Seller obj) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'update'");
+        PreparedStatement stm = null;
+        try {
+            stm = conn.prepareStatement(
+                    "UPDATE seller "
+                    + "SET name = ?, email = ?, birthdate = ?, basesalary = ?, departmentid = ? "
+                    + "WHERE id = ?");
+
+            stm.setString(1, obj.getName());
+            stm.setString(2, obj.getEmail());
+            stm.setDate(3, new java.sql.Date(obj.getBirthDate().getTime()));
+            stm.setDouble(4, obj.getBaseSalary());
+            stm.setInt(5, obj.getDepartment().getId());
+            stm.setInt(6, obj.getId());
+
+            stm.executeUpdate();
+
+        } catch (Exception e) {
+            throw new DbException(e.getMessage());
+        } finally {
+            DB.closeStatment(stm);
+        }
+
     }
 
     @Override
@@ -135,6 +154,9 @@ public class SellerDaoJDBC implements SellerDao {
             }
         } catch (SQLException e) {
             throw new DbException(e.getMessage());
+        } finally {
+            DB.closeResultSet(rs);
+            DB.closeStatment(stm);
         }
 
         return list;
@@ -171,6 +193,9 @@ public class SellerDaoJDBC implements SellerDao {
             }
         } catch (SQLException e) {
             throw new DbException(e.getMessage());
+        } finally {
+            DB.closeResultSet(rs);
+            DB.closeStatment(stm);
         }
 
         return list;

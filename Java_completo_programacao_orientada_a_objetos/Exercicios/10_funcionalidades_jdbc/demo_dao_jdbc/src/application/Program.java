@@ -36,5 +36,11 @@ public class Program {
         Seller newSeller = new Seller(null, "Pedro", "pedro@pedro.com", new Date(), 3000.00, dp);
         sellerDao.insert(newSeller);
         System.out.println("Inserido! Novo id = " + newSeller.getId());
+    
+        System.out.println("\n=== Teste 05: Update seller ===");
+        seller = sellerDao.findById(1);
+        seller.setName("Maria Vieira");
+        sellerDao.update(seller);
+        System.out.println("Update finalizado!");
     }
 }
