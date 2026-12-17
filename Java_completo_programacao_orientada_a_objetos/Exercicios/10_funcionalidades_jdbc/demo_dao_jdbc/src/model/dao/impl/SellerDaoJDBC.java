@@ -66,8 +66,8 @@ public class SellerDaoJDBC implements SellerDao {
         try {
             stm = conn.prepareStatement(
                     "UPDATE seller "
-                    + "SET name = ?, email = ?, birthdate = ?, basesalary = ?, departmentid = ? "
-                    + "WHERE id = ?");
+                            + "SET name = ?, email = ?, birthdate = ?, basesalary = ?, departmentid = ? "
+                            + "WHERE id = ?");
 
             stm.setString(1, obj.getName());
             stm.setString(2, obj.getEmail());
@@ -88,8 +88,21 @@ public class SellerDaoJDBC implements SellerDao {
 
     @Override
     public void deleteById(Integer id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteById'");
+        PreparedStatement stm = null;
+        try {
+            stm = conn.prepareStatement(
+                    "DELETE FROM seller "
+                            + "WHERE id = ?");
+
+            stm.setInt(1, id);
+
+            stm.executeUpdate();
+
+        } catch (Exception e) {
+            throw new DbException(e.getMessage());
+        } finally {
+            DB.closeStatment(stm);
+        }
     }
 
     @Override

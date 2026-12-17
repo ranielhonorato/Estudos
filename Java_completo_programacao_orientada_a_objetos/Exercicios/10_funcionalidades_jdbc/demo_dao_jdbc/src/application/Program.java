@@ -2,6 +2,7 @@ package application;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Scanner;
 
 import model.dao.DaoFacotory;
 import model.dao.SellerDao;
@@ -10,7 +11,7 @@ import model.entities.Seller;
 
 public class Program {
     public static void main(String[] args) {
-
+        Scanner sc = new Scanner(System.in);
         SellerDao sellerDao = DaoFacotory.createSellerDao();
 
         System.out.println("=== Teste 01: Seller findById ===");
@@ -42,5 +43,11 @@ public class Program {
         seller.setName("Maria Vieira");
         sellerDao.update(seller);
         System.out.println("Update finalizado!");
+
+        System.out.println("\n=== Teste 06: Delete seller ===");
+        System.out.println("Digite um id para o teste de delet: ");
+        int id = sc.nextInt();
+        sellerDao.deleteById(id);
+        System.out.println("id " + id + " deletado com sucesso");
     }
 }
