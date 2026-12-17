@@ -96,7 +96,11 @@ public class SellerDaoJDBC implements SellerDao {
 
             stm.setInt(1, id);
 
-            stm.executeUpdate();
+            int linhaAfetada = stm.executeUpdate();
+            
+            if (linhaAfetada == 0){
+                throw new DbException("O id não existe! ");
+            }
 
         } catch (Exception e) {
             throw new DbException(e.getMessage());

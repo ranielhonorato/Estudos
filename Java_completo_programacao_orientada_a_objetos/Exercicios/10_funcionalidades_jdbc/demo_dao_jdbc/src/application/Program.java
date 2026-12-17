@@ -39,7 +39,7 @@ public class Program {
         System.out.println("Inserido! Novo id = " + newSeller.getId());
     
         System.out.println("\n=== Teste 05: Update seller ===");
-        seller = sellerDao.findById(1);
+        seller = sellerDao.findById(2);
         seller.setName("Maria Vieira");
         sellerDao.update(seller);
         System.out.println("Update finalizado!");
