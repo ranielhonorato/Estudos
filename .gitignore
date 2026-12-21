@@ -1,51 +1,86 @@
 # =================================================================
-# GLOBAL - Ferramentas, IDEs e Sistema
+# GLOBAL - Sistema Operacional, IDEs e Ferramentas
 # =================================================================
+# VS Code / IntelliJ IDEA / Eclipse / NetBeans
 .vscode/
 .idea/
 *.iml
-/shelf/
-/workspace.xml
+*.iws
+*.ipr
+shelf/
+workspace.xml
 .metadata/
-*.swp
-*.log
-.DS_Store
-Thumbs.db
-tempCodeRunnerFile*
-
-# =================================================================
-# JAVA (IntelliJ, Eclipse e NetBeans)
-# =================================================================
-# Arquivos compilados e pastas de saída
-*.class
-out/
-bin/
-[Bb]in/
-target/
-dist/
-build/
-[Bb]uild/
-.gradle/
-
-# Exceções para garantir que diretórios de build específicos do Maven não sejam ignorados se necessário
-!**/src/main/**/out/
-!**/src/test/**/out/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
-
-# Configurações de IDEs e Logs
-.apt_generated
 .classpath
 .factorypath
 .project
 .settings/
-.springBeans
-.sts4-cache
-.kotlin
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# Arquivos temporários, logs e sistema operacional
+*.swp
+*.swo
+*~
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+tempCodeRunnerFile*
+
+# =================================================================
+# CREDENCIAIS E CONFIGURAÇÕES LOCAIS (JDBC / Spring / Banco de Dados)
+# =================================================================
+db.properties
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-dev.properties
+application-dev.yml
+
+# =================================================================
+# JAVA, MAVEN, JPA E SPRING BOOT
+# =================================================================
+# Arquivos compilados, empacotados e pastas de saída
+*.class
 *.jar
 *.war
 *.ear
+*.nar
+out/
+production/
+[Bb]in/
+target/
+dist/
+[Bb]uild/
+.gradle/
 .lib/
+
+# Exceções para não ignorar pacotes/pastas com esses nomes dentro de src/
+!**/src/main/**/out/
+!**/src/test/**/out/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Caches e metadados de frameworks/compiladores Java
+.apt_generated
+.springBeans
+.sts4-cache
+.kotlin/
+
+# Spring Boot Initializr e Maven Wrapper
+HELP.md
+help.md
+.mvn/
+mvnw
+mvnw.cmd
 
 # =================================================================
 # C / C++ (Lógica de Programação)
@@ -53,32 +88,46 @@ build/
 *.exe
 *.out
 *.app
+a.out
 *.o
 *.obj
 *.so
 *.dll
 *.dylib
+*.a
+*.lib
+*.pdb
+*.ilk
+*.idb
+*.dSYM/
 [Dd]ebug/
 [Rr]elease/
+x64/
+x86/
 *.vcxproj
+*.vcxproj.*
 *.sln
 
 # =================================================================
-# PYTHON e C#
+# C# / .NET
+# =================================================================
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+project.lock.json
+project.fragment.lock.json
+
+# =================================================================
+# PYTHON
 # =================================================================
 __pycache__/
 *.py[cod]
 .venv/
+venv/
+env/
 *.egg-info/
-[Oo]bj/
-*.user
-*.suo
-.vs/
-
-# =================================================================
-# SPRING BOOT 
-# =================================================================
-help.md
-.mvn/
-mvnw
-mvnw.cmd
+.pytest_cache/
+.mypy_cache/
