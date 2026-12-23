@@ -1,12 +1,16 @@
 package com.pedidos.pedidos.config;
 
+import com.pedidos.pedidos.entities.Pedido;
 import com.pedidos.pedidos.entities.Usuario;
+import com.pedidos.pedidos.repositories.PedidoRepository;
 import com.pedidos.pedidos.repositories.UsuarioRepository;
+import com.pedidos.pedidos.resources.PedidoResource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
+import java.time.Instant;
 import java.util.Arrays;
 
 @Configuration
@@ -16,11 +20,20 @@ public class TesteConfig implements CommandLineRunner {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
+    @Autowired
+    private PedidoRepository pedidoRepository;
+
     @Override
     public void run(String... args) throws Exception {
         Usuario u1 = new Usuario(null, "Maria Brown", "maria@gmail.com", "999999","123");
         Usuario u2 = new Usuario(null, "Joao Black", "joao@gmail.com", "9999999","123");
 
         usuarioRepository.saveAll(Arrays.asList(u1,u2));
+
+        Pedido p1 = new Pedido(null, Instant.parse("2026-12-21T19:40:02Z"),u1);
+        Pedido p2 = new Pedido(null, Instant.parse("2026-12-22T20:56:22Z"),u2);
+        Pedido p3 = new Pedido(null, Instant.parse("2026-12-23T21:58:12Z"),u1);
+
+        pedidoRepository.saveAll(Arrays.asList(p1,p2,p3));
     }
 }
