@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Table(name = "tb_categoria")
@@ -16,6 +18,9 @@ public class Categoria implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nome;
+
+    @Transient
+    private Set<Produto> produtos = new HashSet<>();
 
     public Categoria(){}
 
@@ -38,6 +43,10 @@ public class Categoria implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Set<Produto> getProdutos() {
+        return produtos;
     }
 
     @Override
