@@ -1,6 +1,7 @@
 package com.pedidos.pedidos.entities;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.pedidos.pedidos.entities.enums.StatusPedido;
 import jakarta.persistence.*;
 import org.hibernate.annotations.ManyToAny;
 
@@ -22,15 +23,18 @@ public class Pedido implements Serializable {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy/MM/dd'T'HH:mm:ss'Z'", timezone = "GMT")
     private Instant momento;
 
+    private Integer statusPedido;
+
     @ManyToOne
     @JoinColumn(name = "cliente_id")
     private Usuario usuario;
 
     public Pedido(){}
 
-    public Pedido(Long id, Instant momento, Usuario usuario) {
+    public Pedido(Long id, Instant momento, StatusPedido statusPedido,Usuario usuario) {
         this.id = id;
         this.momento = momento;
+        setStatusPedido(statusPedido);
         this.usuario = usuario;
     }
 
@@ -49,6 +53,16 @@ public class Pedido implements Serializable {
 
     public void setMomento(Instant momento) {
         this.momento = momento;
+    }
+
+    public StatusPedido getStatusPedido() {
+        return StatusPedido.valor(statusPedido);
+    }
+
+    public void setStatusPedido(StatusPedido statusPedido) {
+        if (statusPedido != null){
+        this.statusPedido = statusPedido.getCodigo();
+        }
     }
 
     public Usuario getUsuario() {
