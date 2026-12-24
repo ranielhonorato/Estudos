@@ -1,8 +1,10 @@
 package com.pedidos.pedidos.config;
 
+import com.pedidos.pedidos.entities.Categoria;
 import com.pedidos.pedidos.entities.Pedido;
 import com.pedidos.pedidos.entities.Usuario;
 import com.pedidos.pedidos.entities.enums.StatusPedido;
+import com.pedidos.pedidos.repositories.CategoriaRepository;
 import com.pedidos.pedidos.repositories.PedidoRepository;
 import com.pedidos.pedidos.repositories.UsuarioRepository;
 import com.pedidos.pedidos.resources.PedidoResource;
@@ -24,8 +26,19 @@ public class TesteConfig implements CommandLineRunner {
     @Autowired
     private PedidoRepository pedidoRepository;
 
+    @Autowired
+    private CategoriaRepository categoriaRepository;
+
+
     @Override
     public void run(String... args) throws Exception {
+
+        Categoria cat1 = new Categoria(null, "Eletronicos");
+        Categoria cat2 = new Categoria(null, "Livros");
+        Categoria cat3 = new Categoria(null, "Computadores");
+
+        categoriaRepository.saveAll(Arrays.asList(cat1, cat2, cat3));
+
         Usuario u1 = new Usuario(null, "Maria Brown", "maria@gmail.com", "999999","123");
         Usuario u2 = new Usuario(null, "Joao Black", "joao@gmail.com", "9999999","123");
 
@@ -36,5 +49,7 @@ public class TesteConfig implements CommandLineRunner {
         Pedido p3 = new Pedido(null, Instant.parse("2026-12-23T21:58:12Z"), StatusPedido.AGUARDANDO_PAGAMENTO,u1);
 
         pedidoRepository.saveAll(Arrays.asList(p1,p2,p3));
+
+
     }
 }
