@@ -50,6 +50,15 @@ public class TesteConfig implements CommandLineRunner {
         categoriaRepository.saveAll(Arrays.asList(cat1, cat2, cat3));
         produtoRepository.saveAll(Arrays.asList(p1,p2,p3,p4,p5));
 
+        p1.getCategorias().add(cat2);
+        p2.getCategorias().add(cat1);
+        p2.getCategorias().add(cat3);
+        p3.getCategorias().add(cat3);
+        p4.getCategorias().add(cat3);
+        p5.getCategorias().add(cat2);
+
+        produtoRepository.saveAll(Arrays.asList(p1,p2,p3,p4,p5));
+
         Usuario u1 = new Usuario(null, "Maria Brown", "maria@gmail.com", "999999","123");
         Usuario u2 = new Usuario(null, "Joao Black", "joao@gmail.com", "9999999","123");
 

@@ -22,8 +22,11 @@ public class Produto implements Serializable {
     private Double preco;
     private String imagem;
 
-    @Transient
-    private Set<Categoria> Categorias = new HashSet<>();
+    @ManyToMany
+    @JoinTable(name = "tb_produto_categorias",
+            joinColumns = @JoinColumn(name = "produto_id"),
+            inverseJoinColumns = @JoinColumn(name = "categoria_id"))
+    private Set<Categoria> categorias = new HashSet<>();
 
     public Produto(){}
 
@@ -76,7 +79,7 @@ public class Produto implements Serializable {
     }
 
     public Set<Categoria> getCategorias() {
-        return Categorias;
+        return categorias;
     }
 
     @Override
