@@ -31,9 +31,15 @@ public class UsuarioService {
          usuarioRepository.deleteById(id);
     }
 
-    /* public Usuario atualizarUsuario(Usuario usuario, Long id){
-       Optional<Usuario> obj = usuarioRepository.findById(id);
-        if (usuario.getNome() != null){
-        }
-    } */
+    public Usuario atualizarUsuario(Usuario usuario, Long id){
+        Usuario entidade = usuarioRepository.getReferenceById(id);
+        atualizarDados(entidade, usuario);
+        return usuarioRepository.save(entidade);
+    }
+
+    private void atualizarDados(Usuario entidade, Usuario usuario) {
+        entidade.setNome(usuario.getNome());
+        entidade.setEmail(usuario.getEmail());
+        entidade.setTelefone(usuario.getTelefone());
+    }
 }

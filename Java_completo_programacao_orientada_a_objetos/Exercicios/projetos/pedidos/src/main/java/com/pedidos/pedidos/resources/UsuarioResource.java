@@ -44,4 +44,9 @@ public class UsuarioResource {
         return ResponseEntity.noContent().build();
     }
 
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<Usuario> atualizarUsuario(@PathVariable Long id, @RequestBody Usuario usuario){
+            usuario = service.atualizarUsuario(usuario, id);
+            return ResponseEntity.ok().body(usuario);
+    }
 }
