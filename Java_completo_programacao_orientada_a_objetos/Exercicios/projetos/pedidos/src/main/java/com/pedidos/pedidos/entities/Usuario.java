@@ -24,7 +24,7 @@ public class Usuario implements Serializable {
     private String senha;
 
     @JsonIgnore
-    @OneToMany(mappedBy = "usuario")
+    @OneToMany(mappedBy = "cliente")
     private List<Pedido> pedidos = new ArrayList<>();
 
     public Usuario(){}

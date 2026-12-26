@@ -62,6 +62,10 @@ public class PedidoItem implements Serializable {
         this.preco = preco;
     }
 
+    public double getValorTotal(){
+        return preco * quantidade;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

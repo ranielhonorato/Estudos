@@ -28,7 +28,7 @@ public class Pedido implements Serializable {
 
     @ManyToOne
     @JoinColumn(name = "cliente_id")
-    private Usuario usuario;
+    private Usuario cliente;
 
     @OneToMany(mappedBy = "id.pedido")
     private Set<PedidoItem> itens = new HashSet<>();
@@ -38,11 +38,11 @@ public class Pedido implements Serializable {
 
     public Pedido(){}
 
-    public Pedido(Long id, Instant momento, StatusPedido statusPedido,Usuario usuario) {
+    public Pedido(Long id, Instant momento, StatusPedido statusPedido,Usuario cliente) {
         this.id = id;
         this.momento = momento;
         setStatusPedido(statusPedido);
-        this.usuario = usuario;
+        this.cliente = cliente;
     }
 
     public Long getId() {
@@ -72,12 +72,12 @@ public class Pedido implements Serializable {
         }
     }
 
-    public Usuario getUsuario() {
-        return usuario;
+    public Usuario getCliente() {
+        return cliente;
     }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
+    public void setCliente(Usuario cliente) {
+        this.cliente = cliente;
     }
 
     public Set<PedidoItem> getItens(){
@@ -90,6 +90,14 @@ public class Pedido implements Serializable {
 
     public void setPagamento(Pagamento pagamento) {
         this.pagamento = pagamento;
+    }
+
+    public double getTotal(){
+        double soma = 0.0;
+        for (PedidoItem x: itens){
+            soma += x.getValorTotal();
+        }
+        return soma;
     }
 
     @Override

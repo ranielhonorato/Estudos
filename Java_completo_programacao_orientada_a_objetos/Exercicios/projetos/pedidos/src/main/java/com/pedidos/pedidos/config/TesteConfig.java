@@ -68,7 +68,7 @@ public class TesteConfig implements CommandLineRunner {
         pedidoRepository.saveAll(Arrays.asList(pd1,pd2,pd3));
 
         PedidoItem pdi1 = new PedidoItem(pd1, p1,2, p1.getPreco());
-        PedidoItem pdi2 = new PedidoItem(pd1, p3,2, p3.getPreco());
+        PedidoItem pdi2 = new PedidoItem(pd1, p3,1, p3.getPreco());
         PedidoItem pdi3 = new PedidoItem(pd2, p3,2, p3.getPreco());
         PedidoItem pdi4 = new PedidoItem(pd3, p5,2, p5.getPreco());
 
