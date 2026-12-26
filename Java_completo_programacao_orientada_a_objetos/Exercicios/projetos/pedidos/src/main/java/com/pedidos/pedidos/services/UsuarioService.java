@@ -1,7 +1,8 @@
-package com.pedidos.pedidos.service;
+package com.pedidos.pedidos.services;
 
 import com.pedidos.pedidos.entities.Usuario;
 import com.pedidos.pedidos.repositories.UsuarioRepository;
+import com.pedidos.pedidos.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +21,7 @@ public class UsuarioService {
 
     public Usuario buscarPorId(Long id){
          Optional<Usuario> obj = usuarioRepository.findById(id);
-        return obj.get();
+        return obj.orElseThrow(() -> new ResourceNotFoundException(id));
     }
 
     public Usuario salvarUsuario(Usuario usuario){

@@ -1,9 +1,8 @@
 package com.pedidos.pedidos.resources;
 
 import com.pedidos.pedidos.entities.Usuario;
-import com.pedidos.pedidos.service.UsuarioService;
+import com.pedidos.pedidos.services.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;

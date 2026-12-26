@@ -1,7 +1,7 @@
 package com.pedidos.pedidos.resources;
 
 import com.pedidos.pedidos.entities.Pedido;
-import com.pedidos.pedidos.service.PedidoService;
+import com.pedidos.pedidos.services.PedidoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

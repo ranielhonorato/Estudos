@@ -1,4 +1,4 @@
-package com.pedidos.pedidos.service;
+package com.pedidos.pedidos.services;
 
 import com.pedidos.pedidos.entities.Categoria;
 import com.pedidos.pedidos.repositories.CategoriaRepository;
