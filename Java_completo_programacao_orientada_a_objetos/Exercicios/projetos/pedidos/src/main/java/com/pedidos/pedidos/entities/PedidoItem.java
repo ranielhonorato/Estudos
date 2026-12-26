@@ -1,5 +1,6 @@
 package com.pedidos.pedidos.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.pedidos.pedidos.entities.pk.PedidoItemPk;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
@@ -14,7 +15,7 @@ public class PedidoItem implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @EmbeddedId
-    private PedidoItemPk id;
+    private PedidoItemPk id = new PedidoItemPk();
 
     private Integer quantidade;
     private Double preco;
@@ -28,6 +29,7 @@ public class PedidoItem implements Serializable {
         this.preco = preco;
     }
 
+    @JsonIgnore
     public Pedido getPedido(){
         return id.getPedido();
     }

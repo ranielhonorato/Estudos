@@ -3,12 +3,13 @@ package com.pedidos.pedidos.entities;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.pedidos.pedidos.entities.enums.StatusPedido;
 import jakarta.persistence.*;
-import org.hibernate.annotations.ManyToAny;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Table(name = "tb_pedidos")
@@ -28,6 +29,9 @@ public class Pedido implements Serializable {
     @ManyToOne
     @JoinColumn(name = "cliente_id")
     private Usuario usuario;
+
+    @OneToMany(mappedBy = "id.pedido")
+    private Set<PedidoItem> itens = new HashSet<>();
 
     public Pedido(){}
 
@@ -71,6 +75,10 @@ public class Pedido implements Serializable {
 
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
+    }
+
+    public Set<PedidoItem> getItens(){
+        return itens;
     }
 
     @Override

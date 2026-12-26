@@ -1,14 +1,8 @@
 package com.pedidos.pedidos.config;
 
-import com.pedidos.pedidos.entities.Categoria;
-import com.pedidos.pedidos.entities.Pedido;
-import com.pedidos.pedidos.entities.Produto;
-import com.pedidos.pedidos.entities.Usuario;
+import com.pedidos.pedidos.entities.*;
 import com.pedidos.pedidos.entities.enums.StatusPedido;
-import com.pedidos.pedidos.repositories.CategoriaRepository;
-import com.pedidos.pedidos.repositories.PedidoRepository;
-import com.pedidos.pedidos.repositories.ProdutoRepository;
-import com.pedidos.pedidos.repositories.UsuarioRepository;
+import com.pedidos.pedidos.repositories.*;
 import com.pedidos.pedidos.resources.PedidoResource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -33,6 +27,9 @@ public class TesteConfig implements CommandLineRunner {
 
     @Autowired
     private ProdutoRepository produtoRepository;
+
+    @Autowired
+    private PedidoItemRepository pedidoItemRepository;
 
     @Override
     public void run(String... args) throws Exception {
@@ -70,6 +67,11 @@ public class TesteConfig implements CommandLineRunner {
 
         pedidoRepository.saveAll(Arrays.asList(pd1,pd2,pd3));
 
+        PedidoItem pdi1 = new PedidoItem(pd1, p1,2, p1.getPreco());
+        PedidoItem pdi2 = new PedidoItem(pd1, p3,2, p3.getPreco());
+        PedidoItem pdi3 = new PedidoItem(pd2, p3,2, p3.getPreco());
+        PedidoItem pdi4 = new PedidoItem(pd3, p5,2, p5.getPreco());
 
+        pedidoItemRepository.saveAll(Arrays.asList(pdi1,pdi2,pdi3,pdi4));
     }
 }
