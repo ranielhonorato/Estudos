@@ -22,4 +22,18 @@ public class UsuarioService {
          Optional<Usuario> obj = usuarioRepository.findById(id);
         return obj.get();
     }
+
+    public Usuario salvarUsuario(Usuario usuario){
+        return usuarioRepository.save(usuario);
+    }
+
+    public void deletarUsuarioPorId(Long id){
+         usuarioRepository.deleteById(id);
+    }
+
+    /* public Usuario atualizarUsuario(Usuario usuario, Long id){
+       Optional<Usuario> obj = usuarioRepository.findById(id);
+        if (usuario.getNome() != null){
+        }
+    } */
 }
