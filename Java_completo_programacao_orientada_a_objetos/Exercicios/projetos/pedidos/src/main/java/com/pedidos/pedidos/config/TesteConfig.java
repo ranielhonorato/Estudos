@@ -73,5 +73,9 @@ public class TesteConfig implements CommandLineRunner {
         PedidoItem pdi4 = new PedidoItem(pd3, p5,2, p5.getPreco());
 
         pedidoItemRepository.saveAll(Arrays.asList(pdi1,pdi2,pdi3,pdi4));
+
+        Pagamento pag1 = new Pagamento(null,Instant.parse("2026-12-21T22:40:02Z"),pd1);
+        pd1.setPagamento(pag1);
+        pedidoRepository.save(pd1);
     }
 }
