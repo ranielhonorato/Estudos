@@ -2,8 +2,11 @@ package com.pedidos.pedidos.services;
 
 import com.pedidos.pedidos.entities.Usuario;
 import com.pedidos.pedidos.repositories.UsuarioRepository;
+import com.pedidos.pedidos.resources.exceptions.DataBaseException;
 import com.pedidos.pedidos.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -29,7 +32,12 @@ public class UsuarioService {
     }
 
     public void deletarUsuarioPorId(Long id){
-         usuarioRepository.deleteById(id);
+        Usuario usuario = usuarioRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException(id));
+        try {
+        usuarioRepository.deleteById(usuario.getId());
+    } catch (DataIntegrityViolationException e){
+            throw new DataBaseException(e.getMessage());
+        }
     }
 
     public Usuario atualizarUsuario(Usuario usuario, Long id){
