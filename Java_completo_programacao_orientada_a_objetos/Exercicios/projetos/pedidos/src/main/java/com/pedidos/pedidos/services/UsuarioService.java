@@ -4,6 +4,7 @@ import com.pedidos.pedidos.entities.Usuario;
 import com.pedidos.pedidos.repositories.UsuarioRepository;
 import com.pedidos.pedidos.resources.exceptions.DataBaseException;
 import com.pedidos.pedidos.services.exceptions.ResourceNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
@@ -40,10 +41,14 @@ public class UsuarioService {
         }
     }
 
-    public Usuario atualizarUsuario(Usuario usuario, Long id){
-        Usuario entidade = usuarioRepository.getReferenceById(id);
-        atualizarDados(entidade, usuario);
-        return usuarioRepository.save(entidade);
+    public Usuario atualizarUsuario(Usuario usuario, Long id) {
+        try {
+            Usuario entidade = usuarioRepository.getReferenceById(id);
+            atualizarDados(entidade, usuario);
+            return usuarioRepository.save(entidade);
+        } catch (EntityNotFoundException e) {
+            throw new ResourceNotFoundException(id);
+        }
     }
 
     private void atualizarDados(Usuario entidade, Usuario usuario) {
