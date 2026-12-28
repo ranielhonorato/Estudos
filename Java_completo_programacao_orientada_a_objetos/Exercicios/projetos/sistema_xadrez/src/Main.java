@@ -1,7 +1,7 @@
 import tabuleiro.Posicao;
+import tabuleiro.Tabuleiro;
 
 void main() {
 
-    Posicao pos = new Posicao(3,5);
-    System.out.println(pos);
+    Tabuleiro tabuleiro = new Tabuleiro(8,8);
 }
