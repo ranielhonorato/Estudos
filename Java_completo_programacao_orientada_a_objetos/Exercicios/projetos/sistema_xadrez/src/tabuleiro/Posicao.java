@@ -1,20 +1,20 @@
 package tabuleiro;
 
 public class Posicao {
-    private int fileira;
+    private int linha;
     private int coluna;
 
-    public Posicao(int fileira, int coluna) {
-        this.fileira = fileira;
+    public Posicao(int linha, int coluna) {
+        this.linha = linha;
         this.coluna = coluna;
     }
 
-    public int getFileira() {
-        return fileira;
+    public int getlinha() {
+        return linha;
     }
 
-    public void setFileira(int fileira) {
-        this.fileira = fileira;
+    public void setlinha(int linha) {
+        this.linha = linha;
     }
 
     public int getColuna() {
@@ -27,6 +27,6 @@ public class Posicao {
 
     @Override
     public String toString() {
-        return fileira + ", " + coluna;
+        return linha + ", " + coluna;
     }
 }
