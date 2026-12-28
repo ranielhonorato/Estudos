@@ -11,4 +11,4 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
-CMD ["java", "Xmx380", "-jar", "app.jar"]
+CMD ["java", "-Xmx380m", "-jar", "app.jar"]
