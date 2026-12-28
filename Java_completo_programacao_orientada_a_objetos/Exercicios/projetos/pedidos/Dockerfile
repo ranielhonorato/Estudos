@@ -1,4 +1,4 @@
-FROM maven:3.9-eclipse-temurin:25 AS build
+FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
 
 COPY pom.xml .
@@ -11,4 +11,4 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
-CMD ["java", "Xmx380", "-jar", "app.jar"]
+CMD ["java", "-Xmx380m", "-jar", "app.jar"]
