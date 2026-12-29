@@ -1,5 +1,7 @@
 package xadrez;
 
+import java.lang.classfile.PseudoInstruction;
+
 import tabuleiro.Tabuleiro;
 import xadrez.pecas.Rei;
 import xadrez.pecas.Torre;
@@ -8,25 +10,47 @@ public class PartidaXadrez {
 
     private Tabuleiro tabuleiro;
 
-    public PartidaXadrez(){
-        tabuleiro = new Tabuleiro(8,8);
+    public PartidaXadrez() {
+        tabuleiro = new Tabuleiro(8, 8);
         setupInicial();
     }
 
-    public PecaXadrez[][] getPecas(){
+    public PecaXadrez[][] getPecas() {
         PecaXadrez[][] matriz = new PecaXadrez[tabuleiro.getLinhas()][tabuleiro.getColunas()];
-        for (int i = 0; i< tabuleiro.getLinhas();i++){
-            for (int j = 0; j < tabuleiro.getColunas();j++){
-                matriz[i][j] = (PecaXadrez) tabuleiro.peca(i,j);
+        for (int i = 0; i < tabuleiro.getLinhas(); i++) {
+            for (int j = 0; j < tabuleiro.getColunas(); j++) {
+                matriz[i][j] = (PecaXadrez) tabuleiro.peca(i, j);
             }
         }
         return matriz;
     }
 
-    private void novoLugarPeca(char coluna, int linha, PecaXadrez peca){
+    public PecaXadrez avaliacaoLance(PosicaoXadrez posicaoOrigem, PosicaoXadrez posicaoDestino) {
+        Posicao origem = posicaoOrigem.paraPosicao();
+        Posicao destino = posicaoDestino.paraPosicao();
+        validarPosicaoOrigem(origem);
+        Peca pecaCapturada = fazerJogada(posicaoOrigem, posicaoDestino);
+        return (PecaXadrez) pecaCapturada;
+    }
+
+    private Peca fazerJogada(Posicao origem, Posicao destino) {
+        Peca p = tabuleiro.removePeca(origem);
+        Peca pecaCaptudada = tabuleiro.removePeca(destino);
+        tabuleiro.lugarPeca(p, destino);
+        return pecaCaptudada;
+    }
+
+    private void validarPosicaoOrigem(Posicao posicao) {
+        if (!tabuleiro.existePosicao(posicao)) {
+            throw new XadrezException("Não existe peça na posição de origem");
+        }
+    }
+
+    private void novoLugarPeca(char coluna, int linha, PecaXadrez peca) {
         tabuleiro.lugarPeca(peca, new PosicaoXadrez(coluna, linha).paraPosicao());
     }
-    private void setupInicial(){
+
+    private void setupInicial() {
 
         novoLugarPeca('c', 1, new Torre(tabuleiro, Cor.BRANCO));
         novoLugarPeca('c', 2, new Torre(tabuleiro, Cor.BRANCO));
