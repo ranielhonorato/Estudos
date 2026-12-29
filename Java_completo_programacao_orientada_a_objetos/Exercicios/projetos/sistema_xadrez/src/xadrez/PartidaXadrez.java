@@ -2,6 +2,8 @@ package xadrez;
 
 import java.lang.classfile.PseudoInstruction;
 
+import tabuleiro.Peca;
+import tabuleiro.Posicao;
 import tabuleiro.Tabuleiro;
 import xadrez.pecas.Rei;
 import xadrez.pecas.Torre;
@@ -43,6 +45,9 @@ public class PartidaXadrez {
     private void validarPosicaoOrigem(Posicao posicao) {
         if (!tabuleiro.existePosicao(posicao)) {
             throw new XadrezException("Não existe peça na posição de origem");
+        }
+        if (!tabuleiro.peca(posicao).existeMovimentoPossivel()){
+            throw new XadrezException("Não existe movimentos possiveis para a peça escolhida");
         }
     }
 
