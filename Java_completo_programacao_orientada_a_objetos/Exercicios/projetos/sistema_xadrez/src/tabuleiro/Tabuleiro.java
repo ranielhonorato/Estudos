@@ -34,4 +34,9 @@ public class Tabuleiro {
     public Peca peca(Posicao posicao){
         return pecas[posicao.getlinha()][posicao.getColuna()];
     }
+
+    public void lugarPeca(Peca peca, Posicao posicao){
+        pecas[posicao.getlinha()][posicao.getColuna()] = peca;
+        peca.posicao = posicao;
+    }
 }
