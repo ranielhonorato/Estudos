@@ -53,7 +53,7 @@ public class Tabuleiro {
         }
         Peca aux = peca(posicao);
         aux.posicao = null;
-        pecas[posicao.getlinha][posicao.getColuna] = null;
+        pecas[posicao.getlinha()][posicao.getColuna()] = null;
         return aux;
     }
 

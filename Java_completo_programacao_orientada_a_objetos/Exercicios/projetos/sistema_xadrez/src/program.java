@@ -3,6 +3,7 @@ import java.util.InputMismatchException;
 import xadrez.PartidaXadrez;
 import xadrez.PecaXadrez;
 import xadrez.PosicaoXadrez;
+import xadrez.XadrezException;
 
 void main() {
     Scanner sc = new Scanner(System.in);

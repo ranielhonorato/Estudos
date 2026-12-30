@@ -17,7 +17,7 @@ public class Torre extends PecaXadrez {
 
     @Override
     public boolean[][] movimentosPossiveis(){
-        boolean[][] matriz = new boolean[getTabuleiro().getlinhas][getTabuleiro().getColunas];
+        boolean[][] matriz = new boolean[getTabuleiro().getLinhas()][getTabuleiro().getColunas()];
         return matriz;
     }
 }

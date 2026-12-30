@@ -1,7 +1,5 @@
 package xadrez;
 
-import java.lang.classfile.PseudoInstruction;
-
 import tabuleiro.Peca;
 import tabuleiro.Posicao;
 import tabuleiro.Tabuleiro;
@@ -31,7 +29,7 @@ public class PartidaXadrez {
         Posicao origem = posicaoOrigem.paraPosicao();
         Posicao destino = posicaoDestino.paraPosicao();
         validarPosicaoOrigem(origem);
-        Peca pecaCapturada = fazerJogada(posicaoOrigem, posicaoDestino);
+        Peca pecaCapturada = fazerJogada(origem, destino);
         return (PecaXadrez) pecaCapturada;
     }
 
@@ -43,7 +41,7 @@ public class PartidaXadrez {
     }
 
     private void validarPosicaoOrigem(Posicao posicao) {
-        if (!tabuleiro.existePosicao(posicao)) {
+        if (!tabuleiro.temPeca(posicao)) {
             throw new XadrezException("Não existe peça na posição de origem");
         }
         if (!tabuleiro.peca(posicao).existeMovimentoPossivel()){

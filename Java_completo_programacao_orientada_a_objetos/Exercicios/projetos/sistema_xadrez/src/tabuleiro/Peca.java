@@ -1,7 +1,5 @@
 package tabuleiro;
 
-import java.nio.file.attribute.PosixFileAttributeView;
-
 public abstract class Peca {
     protected Posicao posicao;
     private Tabuleiro tabuleiro;
@@ -16,14 +14,14 @@ public abstract class Peca {
 
     public abstract boolean[][] movimentosPossiveis();
 
-    public boolean movientoPossivel(Posicao posicao) {
-        return movimentosPossiveis()[posicao.getLinha()][posicao.getColuna()];
+    public boolean movimento(Posicao posicao) {
+        return movimentosPossiveis()[posicao.getlinha()][posicao.getColuna()];
     }
 
-    public boolean existeMovimentoPossivel(Posicao posicao) {
-        boolean[][] matriz = movimentosPossiveis;
+    public boolean existeMovimentoPossivel() {
+        boolean[][] matriz = movimentosPossiveis();
         for (int i = 0; i < matriz.length; i++) {
-            for (int j = 0; j < matriz.length; i++) {
+            for (int j = 0; j < matriz.length; j++) {
                 if (matriz[i][j]) {
                     return true;
                 }
