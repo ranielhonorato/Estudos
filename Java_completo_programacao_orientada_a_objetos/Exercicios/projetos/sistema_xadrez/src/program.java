@@ -18,6 +18,10 @@ void main() {
             System.out.println("Posição de origem: ");
             PosicaoXadrez origem = UI.lerPosicaoXadrez(sc);
 
+            boolean[][] movimentosPossiveis = partidaXadrez.movimentosPossiveis(origem);
+            UI.limpaTela();
+            UI.printTabuleiro(partidaXadrez.getPecas(), movimentosPossiveis);
+
             System.out.println();
             System.out.println("Posicao destino");
             PosicaoXadrez destino = UI.lerPosicaoXadrez(sc);
