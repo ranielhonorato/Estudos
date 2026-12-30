@@ -13,7 +13,7 @@ public class Posicao {
         return linha;
     }
 
-    public void setlinha(int linha) {
+    public void setLinha(int linha) {
         this.linha = linha;
     }
 
@@ -22,6 +22,11 @@ public class Posicao {
     }
 
     public void setColuna(int coluna) {
+        this.coluna = coluna;
+    }
+
+    public void setValores(int linha, int coluna){
+        this.linha = linha;
         this.coluna = coluna;
     }
 

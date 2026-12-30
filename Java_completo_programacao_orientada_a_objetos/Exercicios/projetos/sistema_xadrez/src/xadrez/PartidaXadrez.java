@@ -25,14 +25,6 @@ public class PartidaXadrez {
         return matriz;
     }
 
-    public PecaXadrez avaliacaoLance(PosicaoXadrez posicaoOrigem, PosicaoXadrez posicaoDestino) {
-        Posicao origem = posicaoOrigem.paraPosicao();
-        Posicao destino = posicaoDestino.paraPosicao();
-        validarPosicaoOrigem(origem);
-        Peca pecaCapturada = fazerJogada(origem, destino);
-        return (PecaXadrez) pecaCapturada;
-    }
-
     private Peca fazerJogada(Posicao origem, Posicao destino) {
         Peca p = tabuleiro.removePeca(origem);
         Peca pecaCaptudada = tabuleiro.removePeca(destino);
@@ -47,6 +39,21 @@ public class PartidaXadrez {
         if (!tabuleiro.peca(posicao).existeMovimentoPossivel()){
             throw new XadrezException("Não existe movimentos possiveis para a peça escolhida");
         }
+    }
+
+    private void validarPosicaoDestino(Posicao origem, Posicao destino){
+        if(!tabuleiro.peca(origem).movimentoPossivel(destino)){
+            throw new XadrezException("A peça escolhida não pode se mover para a posição de destino!");
+        }
+    }
+
+    public PecaXadrez avaliacaoLance(PosicaoXadrez posicaoOrigem, PosicaoXadrez posicaoDestino) {
+        Posicao origem = posicaoOrigem.paraPosicao();
+        Posicao destino = posicaoDestino.paraPosicao();
+        validarPosicaoOrigem(origem);
+        validarPosicaoDestino(origem, destino);
+        Peca pecaCapturada = fazerJogada(origem, destino);
+        return (PecaXadrez) pecaCapturada;
     }
 
     private void novoLugarPeca(char coluna, int linha, PecaXadrez peca) {

@@ -14,7 +14,7 @@ public abstract class Peca {
 
     public abstract boolean[][] movimentosPossiveis();
 
-    public boolean movimento(Posicao posicao) {
+    public boolean movimentoPossivel(Posicao posicao) {
         return movimentosPossiveis()[posicao.getlinha()][posicao.getColuna()];
     }
 
