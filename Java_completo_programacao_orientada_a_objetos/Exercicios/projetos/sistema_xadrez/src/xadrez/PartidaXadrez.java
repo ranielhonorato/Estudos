@@ -6,13 +6,25 @@ import tabuleiro.Tabuleiro;
 import xadrez.pecas.Rei;
 import xadrez.pecas.Torre;
 
-public class PartidaXadrez {
 
+public class PartidaXadrez {
+    private int turno;
+    private Cor jogadorAtual;
     private Tabuleiro tabuleiro;
 
     public PartidaXadrez() {
         tabuleiro = new Tabuleiro(8, 8);
+        turno = 1;
+        jogadorAtual = Cor.BRANCO;
         setupInicial();
+    }
+
+    public int getTurno(){
+        return turno;
+    }
+
+    public Cor getJogadorAtual(){
+        return jogadorAtual;
     }
 
     public PecaXadrez[][] getPecas() {
@@ -35,6 +47,9 @@ public class PartidaXadrez {
     private void validarPosicaoOrigem(Posicao posicao) {
         if (!tabuleiro.temPeca(posicao)) {
             throw new XadrezException("Não existe peça na posição de origem");
+        }
+        if (jogadorAtual != ((PecaXadrez)tabuleiro.peca(posicao)).getCor()){
+            throw new XadrezException("A peça escolhida não é sua!");
         }
         if (!tabuleiro.peca(posicao).existeMovimentoPossivel()){
             throw new XadrezException("Não existe movimentos possiveis para a peça escolhida");
@@ -59,7 +74,13 @@ public class PartidaXadrez {
         validarPosicaoOrigem(origem);
         validarPosicaoDestino(origem, destino);
         Peca pecaCapturada = fazerJogada(origem, destino);
+        proximoTurno0();
         return (PecaXadrez) pecaCapturada;
+    }
+
+    private void proximoTurno0(){
+        turno++;
+        jogadorAtual = (jogadorAtual == Cor.BRANCO) ? Cor.PRETO : Cor.BRANCO;
     }
 
     private void novoLugarPeca(char coluna, int linha, PecaXadrez peca) {

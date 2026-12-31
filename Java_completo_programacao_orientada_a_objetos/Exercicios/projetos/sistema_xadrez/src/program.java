@@ -13,9 +13,9 @@ void main() {
     while (true) {
         try {
             UI.limpaTela();
-            UI.printTabuleiro(partidaXadrez.getPecas());
+            UI.desenharPartida(partidaXadrez);
             System.out.println();
-            System.out.println("Posição de origem: ");
+            System.out.print("Posição de origem: ");
             PosicaoXadrez origem = UI.lerPosicaoXadrez(sc);
 
             boolean[][] movimentosPossiveis = partidaXadrez.movimentosPossiveis(origem);
@@ -23,7 +23,7 @@ void main() {
             UI.printTabuleiro(partidaXadrez.getPecas(), movimentosPossiveis);
 
             System.out.println();
-            System.out.println("Posicao destino");
+            System.out.print("Posicao destino: ");
             PosicaoXadrez destino = UI.lerPosicaoXadrez(sc);
 
             PecaXadrez pecaCaptudada = partidaXadrez.avaliacaoLance(origem, destino);
