@@ -9,11 +9,12 @@ void main() {
     Scanner sc = new Scanner(System.in);
 
     PartidaXadrez partidaXadrez = new PartidaXadrez();
+    List<PecaXadrez> capturada = new ArrayList<>();
 
     while (true) {
         try {
             UI.limpaTela();
-            UI.desenharPartida(partidaXadrez);
+            UI.desenharPartida(partidaXadrez, capturada);
             System.out.println();
             System.out.print("Posição de origem: ");
             PosicaoXadrez origem = UI.lerPosicaoXadrez(sc);
@@ -27,6 +28,11 @@ void main() {
             PosicaoXadrez destino = UI.lerPosicaoXadrez(sc);
 
             PecaXadrez pecaCaptudada = partidaXadrez.avaliacaoLance(origem, destino);
+
+            if(pecaCaptudada != null){
+                capturada.add(pecaCaptudada);
+            }
+
         } catch (XadrezException e) {
             System.out.println(e.getMessage());
             sc.nextLine();
