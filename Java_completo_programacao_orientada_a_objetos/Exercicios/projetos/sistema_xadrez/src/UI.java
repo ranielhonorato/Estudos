@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 
+import jdk.swing.interop.SwingInterOpUtils;
 import tabuleiro.Peca;
 import xadrez.Cor;
 import xadrez.PartidaXadrez;
@@ -53,9 +54,14 @@ public class UI {
         printPecasCapturadas(capturada);
         System.out.println();
         System.out.println("Turno : " + partidaXadrez.getTurno());
-        System.out.println("Aguardando jogador: " + partidaXadrez.getJogadorAtual());
-        if (partidaXadrez.getCheck()){
-            System.out.println("Check!");
+        if (!partidaXadrez.getCheckMate()){
+            System.out.println("Aguardando jogador: " + partidaXadrez.getJogadorAtual());
+            if (partidaXadrez.getCheck()){
+                System.out.println("Check!");
+            }
+        } else {
+            System.out.println("CHECKMATE! ");
+            System.out.println("Vencedor: " + partidaXadrez.getJogadorAtual());
         }
     }
 

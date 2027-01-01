@@ -11,7 +11,7 @@ void main() {
     PartidaXadrez partidaXadrez = new PartidaXadrez();
     List<PecaXadrez> capturada = new ArrayList<>();
 
-    while (true) {
+    while (!partidaXadrez.getCheckMate()) {
         try {
             UI.limpaTela();
             UI.desenharPartida(partidaXadrez, capturada);
@@ -41,4 +41,6 @@ void main() {
             sc.nextLine();
         }
     }
+    UI.limpaTela();
+    UI.desenharPartida(partidaXadrez, capturada);
 }
