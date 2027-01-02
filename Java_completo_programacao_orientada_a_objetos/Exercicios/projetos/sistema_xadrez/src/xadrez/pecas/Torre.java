@@ -12,11 +12,6 @@ public class Torre extends PecaXadrez {
     }
 
     @Override
-    public String toString(){
-        return "T";
-    }
-
-    @Override
     public boolean[][] movimentosPossiveis(){
         boolean[][] matriz = new boolean[getTabuleiro().getLinhas()][getTabuleiro().getColunas()];
 
@@ -62,6 +57,52 @@ public class Torre extends PecaXadrez {
             matriz[p.getlinha()][p.getColuna()] = true;
         }
 
+        // Noroeste
+        p.setValores(posicao.getlinha() - 1, posicao.getColuna() - 1);
+        while (getTabuleiro ().existePosicao(p) && !getTabuleiro().temPeca(p)){
+            matriz[p.getlinha()][p.getColuna()] = true;
+            p.setValores(p.getlinha() - 1, p.getColuna() - 1);
+        }
+        if (getTabuleiro().existePosicao(p) && existePecaOpenente(p)){
+            matriz[p.getlinha()][p.getColuna()] = true;
+        }
+
+        // Nordeste
+        p.setValores(posicao.getlinha() - 1, posicao.getColuna() + 1);
+        while (getTabuleiro ().existePosicao(p) && !getTabuleiro().temPeca(p)){
+            matriz[p.getlinha()][p.getColuna()] = true;
+            p.setValores(p.getlinha()- 1, p.getColuna() + 1);
+        }
+        if (getTabuleiro().existePosicao(p) && existePecaOpenente(p)){
+            matriz[p.getlinha()][p.getColuna()] = true;
+        }
+
+        // Sudeste
+        p.setValores(posicao.getlinha() + 1, posicao.getColuna() + 1);
+        while (getTabuleiro ().existePosicao(p) && !getTabuleiro().temPeca(p)){
+            matriz[p.getlinha()][p.getColuna()] = true;
+            p.setValores(p.getlinha()+ 1, p.getColuna() + 1);
+        }
+        if (getTabuleiro().existePosicao(p) && existePecaOpenente(p)){
+            matriz[p.getlinha()][p.getColuna()] = true;
+        }
+
+        // Sudoeste
+        p.setValores(posicao.getlinha() + 1, posicao.getColuna() - 1);
+        while (getTabuleiro ().existePosicao(p) && !getTabuleiro().temPeca(p)){
+            matriz[p.getlinha()][p.getColuna()] = true;
+            p.setValores(p.getlinha()+ 1, p.getColuna() - 1);
+        }
+        if (getTabuleiro().existePosicao(p) && existePecaOpenente(p)){
+            matriz[p.getlinha()][p.getColuna()] = true;
+        }
+
+
         return matriz;
+    }
+
+    @Override
+    public String toString(){
+        return "\u265C";
     }
 }

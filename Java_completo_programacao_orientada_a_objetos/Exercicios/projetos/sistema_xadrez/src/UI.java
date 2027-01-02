@@ -67,24 +67,24 @@ public class UI {
 
     public static void printTabuleiro(PecaXadrez[][] pecas) {
         for (int i = 0; i < pecas.length; i++) {
-            System.out.print((8 - i) + " ");
+            System.out.print((8 - i) + "\t");
             for (int j = 0; j < pecas.length; j++) {
                 printPeca(pecas[i][j], false);
             }
             System.out.println();
         }
-        System.out.println("  a b c d e f g h");
+        System.out.println("\ta\tb\tc\td\te\tf\tg\th");
     }
 
     public static void printTabuleiro(PecaXadrez[][] pecas, boolean[][] movimentosPossiveis) {
         for (int i = 0; i < pecas.length; i++) {
-            System.out.print((8 - i) + " ");
+            System.out.print((8 - i) + "\t");
             for (int j = 0; j < pecas.length; j++) {
                 printPeca(pecas[i][j],movimentosPossiveis[i][j]);
             }
             System.out.println();
         }
-        System.out.println("  a b c d e f g h");
+        System.out.println("\ta\tb\tc\td\te\tf\tg\th");
     }
 
     private static void printPeca(PecaXadrez peca, boolean fundoTabuleiro) {
@@ -92,7 +92,7 @@ public class UI {
             System.out.print(ANSI_BLUE_BACKGROUND);
         }
         if (peca == null) {
-            System.out.print("-"  + ANSI_RESET);
+            System.out.print("-" + ANSI_RESET);
         } else {
             if (peca.getCor() == Cor.BRANCO) {
                 System.out.print(ANSI_WHITE + peca + ANSI_RESET);
@@ -100,7 +100,7 @@ public class UI {
                 System.out.print(ANSI_YELLOW + peca + ANSI_RESET);
             }
         }
-        System.out.print(" ");
+        System.out.print("\t");
     }
 
     private static void printPecasCapturadas (List<PecaXadrez> capturadas ){

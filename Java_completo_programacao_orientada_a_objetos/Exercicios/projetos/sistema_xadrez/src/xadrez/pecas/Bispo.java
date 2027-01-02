@@ -1,5 +1,7 @@
-package tabuleiro;
+package xadrez.pecas;
 
+import tabuleiro.Posicao;
+import tabuleiro.Tabuleiro;
 import xadrez.Cor;
 import xadrez.PecaXadrez;
 
@@ -61,6 +63,6 @@ public class Bispo extends PecaXadrez {
 
     @Override
     public String toString() {
-        return "B";
+        return "\u265D";
     }
 }
