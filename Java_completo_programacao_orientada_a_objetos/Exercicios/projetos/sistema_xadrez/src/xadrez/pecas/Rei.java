@@ -74,10 +74,6 @@ public class Rei extends PecaXadrez {
         if (getTabuleiro().existePosicao(p) && podeMover(p)){
             matriz[p.getlinha()][p.getColuna()] = true;
         }
-
-
-
-
         return matriz;
     }
 }
